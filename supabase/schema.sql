@@ -64,7 +64,12 @@ drop policy if exists "Public profiles are readable" on public.profiles;
 create policy "Public profiles are readable" on public.profiles for select to anon, authenticated using (true);
 
 drop policy if exists "Admins can manage profiles" on public.profiles;
-create policy "Admins can manage profiles" on public.profiles for all to authenticated using (public.is_aol_admin()) with check (public.is_aol_admin());
+drop policy if exists "Admins can insert profiles" on public.profiles;
+create policy "Admins can insert profiles" on public.profiles for insert to authenticated with check (public.is_aol_admin());
+drop policy if exists "Admins can update profiles" on public.profiles;
+create policy "Admins can update profiles" on public.profiles for update to authenticated using (public.is_aol_admin()) with check (public.is_aol_admin());
+drop policy if exists "Admins can delete profiles" on public.profiles;
+create policy "Admins can delete profiles" on public.profiles for delete to authenticated using (public.is_aol_admin());
 
 drop policy if exists "Public can read published news" on public.news_posts;
 create policy "Public can read published news" on public.news_posts for select to anon, authenticated using (status = 'published' or public.is_aol_admin());
