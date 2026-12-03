@@ -7,4 +7,4 @@ export const supabase = supabaseUrl && supabasePublishableKey
   ? createClient(supabaseUrl, supabasePublishableKey)
   : null
 
-export const discordInviteUrl = (import.meta.env.VITE_DISCORD_INVITE_URL as string | undefined)?.trim() ?? ''
+export const discordInviteUrl = (import.meta.env.VITE_DISCORD_INVITE_URL as string | undefined)?.trim() || 'https://discord.gg/ZjH4KqzK9'
