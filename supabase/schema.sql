@@ -38,14 +38,24 @@ create index if not exists news_posts_status_published_idx on public.news_posts(
 create index if not exists news_posts_tags_idx on public.news_posts using gin(tags);
 create index if not exists news_posts_author_id_idx on public.news_posts(author_id);
 
+create table if not exists public.site_settings (
+  id text primary key default 'main',
+  version text not null default '0.5.15',
+  updated_at timestamptz not null default now()
+);
+insert into public.site_settings (id, version) values ('main', '0.5.15') on conflict (id) do nothing;
+
 alter table public.profiles enable row level security;
 alter table public.admin_permissions enable row level security;
 alter table public.news_posts enable row level security;
+alter table public.site_settings enable row level security;
 
 grant select on public.profiles to anon, authenticated;
 grant select on public.news_posts to anon, authenticated;
 grant insert, update, delete on public.news_posts to authenticated;
 grant select on public.admin_permissions to authenticated;
+grant select on public.site_settings to anon, authenticated;
+grant insert, update on public.site_settings to authenticated;
 
 create or replace function public.is_aol_admin()
 returns boolean
@@ -72,7 +82,9 @@ drop policy if exists "Admins can delete profiles" on public.profiles;
 create policy "Admins can delete profiles" on public.profiles for delete to authenticated using (public.is_aol_admin());
 
 drop policy if exists "Public can read published news" on public.news_posts;
-create policy "Public can read published news" on public.news_posts for select to anon, authenticated using (status = 'published' or public.is_aol_admin());
+drop policy if exists "Admins can read all news" on public.news_posts;
+create policy "Public can read published news" on public.news_posts for select to anon using (status = 'published');
+create policy "Admins can read all news" on public.news_posts for select to authenticated using (public.is_aol_admin());
 
 drop policy if exists "Admins can create news" on public.news_posts;
 create policy "Admins can create news" on public.news_posts for insert to authenticated with check (public.is_aol_admin());
@@ -84,7 +96,15 @@ drop policy if exists "Admins can delete news" on public.news_posts;
 create policy "Admins can delete news" on public.news_posts for delete to authenticated using (public.is_aol_admin());
 
 drop policy if exists "Admins can read permissions" on public.admin_permissions;
-create policy "Admins can read permissions" on public.admin_permissions for select to authenticated using (public.is_aol_admin() or user_id = (select auth.uid()));
+drop policy if exists "Users can read their own permission" on public.admin_permissions;
+create policy "Users can read their own permission" on public.admin_permissions for select to authenticated using (user_id = (select auth.uid()));
+
+drop policy if exists "Public can read site settings" on public.site_settings;
+create policy "Public can read site settings" on public.site_settings for select to anon, authenticated using (true);
+drop policy if exists "Admins can insert site settings" on public.site_settings;
+create policy "Admins can insert site settings" on public.site_settings for insert to authenticated with check (public.is_aol_admin());
+drop policy if exists "Admins can update site settings" on public.site_settings;
+create policy "Admins can update site settings" on public.site_settings for update to authenticated using (public.is_aol_admin()) with check (public.is_aol_admin());
 
 insert into storage.buckets (id, name, public)
 values ('news-media', 'news-media', true)
@@ -121,3 +141,13 @@ create trigger on_auth_user_created after insert on auth.users for each row exec
 
 revoke execute on function public.handle_new_user() from public, anon, authenticated;
 revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+
+do $$
+begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'news_posts') then
+    alter publication supabase_realtime add table public.news_posts;
+  end if;
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'site_settings') then
+    alter publication supabase_realtime add table public.site_settings;
+  end if;
+end $$;

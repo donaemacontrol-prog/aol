@@ -22,3 +22,9 @@ export type NewsPost = {
   created_at: string
   updated_at: string
 }
+
+export type SiteSettings = {
+  id: string
+  version: string
+  updated_at: string
+}

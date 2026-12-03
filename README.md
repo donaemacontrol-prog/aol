@@ -1,6 +1,21 @@
 # Adventure of Liberty
 
-Portal oficial do MMORPG **Adventure of Liberty (AoL)**. A primeira versão usa React, TypeScript, Vite, Supabase e Netlify, com identidade visual medieval própria baseada nos assets fornecidos pelo projeto.
+Portal oficial do MMORPG **Adventure of Liberty (AoL)**, feito com React, TypeScript, Vite, Supabase e Netlify.
+
+## O que já está implementado
+
+- Identidade medieval/fantástica baseada no logo e no banner fornecidos.
+- Cabeçalho fixo e flutuante com blur, versão compacta ao rolar e navegação responsiva.
+- Dropdowns com abertura por hover, permanência por clique, fechamento ao sair com o mouse, clique fora e tecla ESC.
+- Tema escuro padrão e tema claro completo, com preferência salva no navegador.
+- Banner de cookies com “Aceitar todos”, “Só o necessário”, “Negar tudo” e Portal da Privacidade.
+- Hero com texto reforçado por sombra e animação de montagem/desmontagem de um emblema relacionado ao logo durante o scroll.
+- Homepage, Sobre, Regras, Lorepedia, História, Character Page, Privacidade e 404.
+- Notícias públicas vindas do Supabase, com página individual e atualização em tempo real.
+- Apenas as três publicações publicadas mais recentes aparecem na homepage.
+- Painel administrativo em `/admin` com login, criação/edição/exclusão, rascunho, publicação, upload de capa, tags, autor, versão pública e troca de senha.
+- Versão “Alpha” editável no painel e refletida no site em tempo real.
+- Convite do Discord configurado em `VITE_DISCORD_INVITE_URL`.
 
 ## Rodar localmente
 
@@ -10,49 +25,75 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Preencha no `.env.local`:
+Variáveis necessárias:
 
-- `VITE_SUPABASE_URL`: `https://sporhpuwzllpdwtrashb.supabase.co`
-- `VITE_SUPABASE_PUBLISHABLE_KEY`: chave `sb_publishable_...` do projeto
-- `VITE_DISCORD_INVITE_URL`: convite oficial do Discord quando estiver disponível
+```env
+VITE_SUPABASE_URL=https://sporhpuwzllpdwtrashb.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=
+VITE_DISCORD_INVITE_URL=https://discord.gg/ZjH4KqzK9
+```
 
-A chave publishable/anon pode aparecer no navegador; a chave `secret`/`service_role` nunca deve ser adicionada ao frontend, ao GitHub ou à Netlify.
+Nunca coloque a chave `secret`/`service_role` no frontend, no GitHub ou na Netlify.
+
+## Painel administrativo
+
+Acesse `/admin` com o usuário configurado no projeto. O login usa o usuário informado e converte internamente para a identidade segura do Supabase Auth. A senha pode ser alterada em **Configurações → Alterar senha**; o Supabase salva apenas o hash, nunca a senha em texto puro.
+
+O painel permite:
+
+- criar, editar e excluir notícias;
+- salvar rascunhos e publicar/despublicar;
+- enviar imagens para o bucket `news-media`;
+- definir tags, resumo, capa e slug;
+- atualizar nome, cargo e avatar do autor;
+- alterar a versão pública do jogo;
+- trocar a senha da conta autenticada.
+
+As alterações publicadas são enviadas por realtime para a homepage, a listagem e as páginas individuais.
 
 ## Supabase
 
-O schema completo está em [`supabase/schema.sql`](./supabase/schema.sql). Ele cria perfis, permissões administrativas, notícias, índices, bucket `news-media` e políticas RLS.
+O schema completo está em [`supabase/schema.sql`](./supabase/schema.sql). Ele cria:
 
-O schema já foi preparado para o projeto `aolonline` (`sporhpuwzllpdwtrashb`). Depois de criar um usuário em **Authentication > Users**, conceda acesso administrativo pelo SQL Editor:
+- `profiles`;
+- `admin_permissions`;
+- `news_posts`;
+- `site_settings`;
+- índices;
+- políticas RLS;
+- bucket `news-media`;
+- publicação realtime de notícias e configurações.
+
+Para liberar um novo administrador depois de criar o usuário em **Authentication → Users**:
 
 ```sql
 insert into public.admin_permissions (user_id, role)
 values ('UUID_DO_USUARIO_AUTH', 'admin');
 ```
 
-O painel inicial fica em `/admin`. Notícias públicas só aparecem quando estão com `status = 'published'`. O editor inicial salva rascunhos persistentes e possui pré-visualização ao vivo; o módulo visual avançado será expandido sobre essa base.
-
 ## Netlify
 
-O repositório já contém [`netlify.toml`](./netlify.toml):
+O [`netlify.toml`](./netlify.toml) define:
 
-- Branch: `main`
-- Base directory: `/` (raiz)
-- Build command: `npm run build`
-- Publish directory: `dist`
+- comando de build: `npm run build`;
+- diretório de publicação: `dist`;
+- fallback SPA para as rotas internas.
 
-Configure no site `aol-6cxf` as variáveis de ambiente `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` e `VITE_DISCORD_INVITE_URL`. A Netlify fará novo deploy a cada atualização da branch `main`.
+O projeto conectado ao GitHub publica automaticamente a branch `main`. As variáveis públicas do Supabase e o convite do Discord estão configuradas no ambiente do site.
 
 ## Rotas
 
-- `/` — portal inicial
-- `/jogo/sobre` — sobre o jogo
-- `/jogo/regras` — regras em preparação
-- `/lorepedia` — enciclopédia vazia preparada para expansão
-- `/historia` — lore e história
-- `/personagem` — Character Page em breve
-- `/comunidade/novidades` — publicações do Supabase
-- `/admin` — login e editor administrativo
+- `/` — homepage
+- `/jogo/sobre`
+- `/jogo/regras`
+- `/lorepedia`
+- `/historia`
+- `/personagem`
+- `/comunidade/novidades`
+- `/comunidade/novidades/:slug`
+- `/admin`
+- `/privacidade`
 
 ## Assets
 
-Os assets originais permanecem em `public/assets/`. A versão transparente do logo foi criada somente para uso no cabeçalho; o original também foi preservado.
+Os arquivos originais permanecem em `public/assets/`. O cabeçalho usa `aol-logo-header.png`, uma versão recortada, transparente e levemente realçada para melhor nitidez em tamanhos menores.
