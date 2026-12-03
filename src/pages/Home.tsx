@@ -5,85 +5,25 @@ import { DiscordButton } from '../components/DiscordButton'
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
 import { NewsCard } from '../components/NewsCard'
-import { usePublishedPosts } from '../lib/hooks'
+import { usePublishedPosts, useSitePage } from '../lib/hooks'
 
-const shards = [
-  { x: -150, y: -100, r: -35 },
-  { x: 155, y: -92, r: 42 },
-  { x: -180, y: 18, r: 68 },
-  { x: 172, y: 20, r: -62 },
-  { x: -112, y: 125, r: 28 },
-  { x: 120, y: 135, r: -34 },
-  { x: 8, y: -176, r: 12 },
-  { x: 2, y: 178, r: -18 },
-]
+const improvements = ['portal flutuante', 'lore viva', 'classes', 'fronteiras', 'comunidade']
+const shards = [{ x: -150, y: -100, r: -35 }, { x: 155, y: -92, r: 42 }, { x: -180, y: 18, r: 68 }, { x: 172, y: 20, r: -62 }, { x: -112, y: 125, r: 28 }, { x: 120, y: 135, r: -34 }, { x: 8, y: -176, r: 12 }, { x: 2, y: 178, r: -18 }]
 
-function HeroEmblem() {
-  return <div className="hero-emblem" aria-hidden="true">
-    <div className="emblem-ring ring-a" />
-    <div className="emblem-ring ring-b" />
-    <div className="emblem-ring ring-c" />
-    <div className="emblem-core"><i /></div>
-    {shards.map((shard, index) => <span className="emblem-shard" key={index} style={{ '--x': `${shard.x}px`, '--y': `${shard.y}px`, '--r': `${shard.r}deg` } as CSSProperties} />)}
-    <span className="emblem-spark spark-a" />
-    <span className="emblem-spark spark-b" />
-    <span className="emblem-spark spark-c" />
-  </div>
-}
+function HeroEmblem() { return <div className="hero-emblem" aria-hidden="true"><div className="emblem-ring ring-a" /><div className="emblem-ring ring-b" /><div className="emblem-ring ring-c" /><div className="emblem-core"><i /></div>{shards.map((shard, index) => <span className="emblem-shard" key={index} style={{ '--x': `${shard.x}px`, '--y': `${shard.y}px`, '--r': `${shard.r}deg` } as CSSProperties} />)}<span className="emblem-spark spark-a" /><span className="emblem-spark spark-b" /><span className="emblem-spark spark-c" /></div> }
 
 export function Home({ version }: { version: string }) {
-  const heroRef = useRef<HTMLElement>(null)
-  const { posts, loading } = usePublishedPosts(3)
-
-  useEffect(() => {
-    const hero = heroRef.current
-    if (!hero) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const rect = hero.getBoundingClientRect()
-      const progress = reduced ? 1 : Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height * 0.72)))
-      hero.style.setProperty('--assemble', progress.toFixed(3))
-      hero.style.setProperty('--scroll', progress.toFixed(3))
-    }
-    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update) }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', onScroll); if (frame) window.cancelAnimationFrame(frame) }
-  }, [])
-
+  const heroRef = useRef<HTMLElement>(null); const { posts, loading } = usePublishedPosts(3); const { page } = useSitePage('/')
+  useEffect(() => { const hero = heroRef.current; if (!hero) return; const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; let frame = 0; const update = () => { frame = 0; const rect = hero.getBoundingClientRect(); const progress = reduced ? 1 : Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height * .72))); hero.style.setProperty('--assemble', progress.toFixed(3)); hero.style.setProperty('--scroll', progress.toFixed(3)) }; const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update) }; update(); window.addEventListener('scroll', onScroll, { passive: true }); return () => { window.removeEventListener('scroll', onScroll); if (frame) window.cancelAnimationFrame(frame) } }, [])
+  const featureSections = page.sections.filter((section) => section.type === 'feature')
   return <><Header /><main>
-    <section className="hero" ref={heroRef} style={{ '--assemble': 0, '--scroll': 0 } as CSSProperties}>
-      <div className="hero-art" />
-      <div className="hero-overlay" />
-      <HeroEmblem />
-      <div className="hero-content">
-        <span className="eyebrow">O portal oficial</span>
-        <h1>Um novo mundo<br /><em>aguarda por você.</em></h1>
-        <p>Entre em Adventure of Liberty e descubra uma jornada de fantasia, coragem e liberdade.</p>
-        <div className="hero-actions">
-          <button className="button button-muted" onClick={() => window.alert('A criação de contas estará disponível em breve.')}>Criar conta <small>Em breve</small></button>
-          <DiscordButton className="hero-play">Jogar</DiscordButton>
-          <button className="button button-muted" onClick={() => window.alert('O sistema de upgrades e moedas estará disponível em breve.')}>Upgrade e moedas <small>Em breve</small></button>
-        </div>
-      </div>
-      <div className="hero-scroll">Desça para explorar <span>↓</span></div>
-    </section>
-
-    <section className="intro-section shell">
-      <div className="section-kicker">A aventura começa aqui</div>
-      <div className="intro-grid">
-        <h2>Liberdade para<br /><em>criar seu destino.</em></h2>
-        <div><p>Adventure of Liberty é um MMORPG de fantasia em desenvolvimento, construído para quem deseja explorar um universo vivo e escrever sua própria história.</p><Link className="text-link" to="/jogo/sobre">Conheça o jogo <span>→</span></Link></div>
-      </div>
-    </section>
-
-    <section className="news-section shell">
-      <div className="section-heading"><div><span className="eyebrow">Do diário de desenvolvimento</span><h2>Últimas novidades</h2></div><Link className="text-link" to="/comunidade/novidades">Ver todas <span>→</span></Link></div>
-      {loading ? <div className="empty-state compact">Carregando novidades…</div> : posts.length ? <div className="news-grid">{posts.map((post) => <NewsCard post={post} key={post.id} />)}</div> : <div className="empty-state"><span className="empty-mark">✦</span><h3>As primeiras histórias ainda estão sendo escritas.</h3><p>Em breve, este espaço receberá os diários e novidades do desenvolvimento.</p></div>}
-    </section>
-
+    <section className="hero" ref={heroRef} style={{ '--assemble': 0, '--scroll': 0, '--hero-image': `url(${page.hero_image_url || '/assets/aol-banner.png'})` } as CSSProperties}><div className="hero-art" /><div className="hero-overlay" /><HeroEmblem /><div className="hero-content"><span className="eyebrow">{page.eyebrow}</span><h1>{page.title.split(' ').slice(0, 3).join(' ')}<br /><em>{page.title.split(' ').slice(3).join(' ')}</em></h1><p>{page.subtitle}</p><div className="hero-actions"><button className="button button-muted" onClick={() => window.alert('A criação de contas estará disponível em breve.')}>Criar conta <small>Em breve</small></button><DiscordButton className="hero-play">Jogar</DiscordButton><Link className="button button-muted" to="/jogo/sobre">Explorar <small>O universo</small></Link></div></div><div className="hero-scroll">Desça para explorar <span>↓</span></div></section>
+    <div className="news-ticker"><div className="ticker-track"><span>Adventure of Liberty</span><b>✦</b><span>Um novo mundo aguarda por você</span><b>✦</b><span>Alpha {version}</span><b>✦</b><span>Adventure of Liberty</span></div></div>
+    <section className="intro-section shell"><div className="section-kicker">A aventura começa aqui</div><div className="intro-grid"><h2>Liberdade para<br /><em>criar seu destino.</em></h2><div><p>{page.body_markdown}</p><Link className="text-link" to="/jogo/sobre">Conheça o jogo <span>→</span></Link></div></div></section>
+    <section className="features-section shell"><div className="section-heading"><div><span className="eyebrow">O universo de AoL</span><h2>O mundo está despertando</h2></div><span className="section-index">01 — 03</span></div><div className="feature-grid">{(featureSections.length ? featureSections : [{ eyebrow: 'O mundo', title: 'Um reino em construção', text: 'Explore regiões, personagens e histórias que serão reveladas durante o desenvolvimento.', image: '/assets/aol-generated/feature-kingdom.jpg' }, { eyebrow: 'Seu caminho', title: 'Classes e destinos', text: 'Escolha como viver sua aventura quando os sistemas forem apresentados.', image: '/assets/aol-generated/feature-classes.jpg' }, { eyebrow: 'Crônicas', title: 'Uma lore viva', text: 'Descubra os mistérios e as forças que moldam o universo de AoL.', image: '/assets/aol-generated/feature-lore.jpg' }]).map((feature) => <article className="feature-card" key={feature.title}><div className="feature-image" style={{ backgroundImage: `url(${feature.image})` }} /><div className="feature-copy"><span className="eyebrow">{feature.eyebrow}</span><h3>{feature.title}</h3><p>{feature.text}</p><Link className="text-link" to="/lorepedia">Descobrir <span>→</span></Link></div></article>)}</div></section>
+    <section className="improvements-section"><div className="shell improvements-inner"><div><span className="eyebrow">Registro de melhorias</span><h2>Construindo<br /><em>um mundo melhor.</em></h2><p>Cada atualização aproxima Adventure of Liberty da aventura que queremos viver juntos.</p></div><div className="letter-cloud" aria-label="Melhorias">{improvements.map((word, index) => <span style={{ '--delay': `${index * 80}ms` } as CSSProperties} key={word}>{word}</span>)}</div></div></section>
+    <section className="news-section shell"><div className="section-heading"><div><span className="eyebrow">Do diário de desenvolvimento</span><h2>Últimas novidades</h2></div><Link className="text-link" to="/comunidade/novidades">Ver todas <span>→</span></Link></div>{loading ? <div className="empty-state compact">Carregando novidades…</div> : posts.length ? <div className="news-grid">{posts.map((post) => <NewsCard post={post} key={post.id} />)}</div> : <div className="empty-state"><span className="empty-mark">✦</span><h3>As primeiras histórias ainda estão sendo escritas.</h3><p>Em breve, este espaço receberá os diários e novidades do desenvolvimento.</p></div>}</section>
+    <section className="event-feature shell"><div className="event-image" /><div className="event-copy"><span className="eyebrow">Próximo capítulo</span><h2>Fronteiras<br /><em>desconhecidas.</em></h2><p>Um evento de comunidade está sendo preparado para revelar novos fragmentos do mapa de AoL.</p><Link to="/comunidade/novidades" className="button button-secondary">Acompanhar sinais</Link></div></section>
     <section className="status-band"><div className="shell status-inner"><div><span className="eyebrow">Estado atual</span><h2>Alpha <em>{version}</em></h2></div><p>O mundo está sendo construído. Acompanhe a jornada e faça parte da comunidade desde o começo.</p><Link to="/jogo/sobre" className="button button-secondary">Saiba mais</Link></div></section>
   </main><Footer version={version} /></>
 }
