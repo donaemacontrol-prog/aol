@@ -15,7 +15,7 @@ export type SiteSettings = { version: string; game_status: 'online' | 'offline' 
 
 export const defaultNav: NavGroup[] = [
   { group: 'jogo', label: 'Jogo', items: [{ label: 'Início', path: '/' }, { label: 'Sobre o jogo', path: '/jogo/sobre' }, { label: 'Classes', path: '/classes' }, { label: 'Mundo', path: '/mundo' }, { label: 'Regras', path: '/jogo/regras' }] },
-  { group: 'comunidade', label: 'Comunidade', items: [{ label: 'Novidades', path: '/comunidade/novidades' }, { label: 'Design notes', path: '/design-notes' }, { label: 'Lore & história', path: '/historia' }, { label: 'Lorepedia', path: '/lorepedia' }, { label: 'Discord', path: 'discord' }] },
+  { group: 'comunidade', label: 'Comunidade', items: [{ label: 'Design notes', path: '/design-notes' }, { label: 'Lore & história', path: '/historia' }, { label: 'Lorepedia', path: '/lorepedia' }, { label: 'Discord', path: 'discord' }] },
 ]
 export const defaultSettings: SiteSettings = { version: '0.5.15', game_status: 'offline', game_status_label: 'Offline', nav_items: defaultNav, footer_content: { description: 'Um universo de aventura, fantasia e liberdade.', copyright: 'Adventure of Liberty', columns: [{ title: 'Explorar', links: [{ label: 'Sobre o jogo', path: '/jogo/sobre' }, { label: 'Mundo', path: '/mundo' }, { label: 'Lorepedia', path: '/lorepedia' }] }, { title: 'Comunidade', links: [{ label: 'Novidades', path: '/comunidade/novidades' }, { label: 'Design notes', path: '/design-notes' }, { label: 'Discord', path: 'discord' }] }] } }
 

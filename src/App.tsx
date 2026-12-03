@@ -31,6 +31,7 @@ function Portal() {
 
   useEffect(() => {
     document.title = titles[location.pathname] ?? 'Novidade · Adventure of Liberty'
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [location.pathname])
 
   return <>

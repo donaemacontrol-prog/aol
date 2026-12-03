@@ -11,11 +11,14 @@ A especificação de marca está em [`brand-spec.md`](./brand-spec.md). O arquiv
 ## Funcionalidades públicas
 
 - Menu fixo/flutuante, transparente e responsivo, com dropdown por hover/clique, ESC e clique externo.
-- Hero com imagem AOL, emblema que se constrói/desmonta durante o scroll e sombra de leitura reforçada.
+- **Novidades** fica como aba principal independente, fora do dropdown Comunidade, sem duplicação.
+- Hero com imagem AOL, emblema luminoso persistente e sombra de leitura reforçada.
+- Emblema do hero otimizado com animação CSS GPU-friendly, sem listener contínuo de scroll, acompanhando a página com posicionamento fixo.
 - Ticker editorial, cards de mundo, seção **Melhorias** com animação letra a letra e bloco de evento.
 - Notícias públicas do Supabase, com apenas as três mais recentes na homepage.
 - Cookie banner com “Aceitar todos”, “Só o necessário” e “Negar tudo”.
 - Tema claro/escuro persistente.
+- Trocas de rota pelo menu sempre reposicionam a página no topo.
 - Todas as rotas existentes preservadas.
 
 ## CMS administrativo
