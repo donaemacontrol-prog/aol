@@ -29,6 +29,7 @@ O painel possui:
 - configurações globais para separar menu **Jogo** e **Comunidade**, status Online/Offline/Manutenção, hero global e footer;
 - salvar rascunho ou publicar página;
 - preview do conteúdo e atualização via Supabase Realtime;
+- canais Realtime isolados por inscrição, com degradação segura para leitura normal quando o serviço ao vivo estiver indisponível;
 - **News Studio** para criar/editar/publicar diários de desenvolvimento, subir imagens, reordená-las por arrastar e inserir links em palavras;
 - configuração da versão Alpha exibida na homepage;
 - Realtime para páginas, notícias e `site_settings`.
@@ -92,6 +93,9 @@ A branch `main` está conectada ao Netlify e o deploy ocorre automaticamente dep
 - `/lorepedia`
 - `/historia`
 - `/personagem`
+- `/classes`
+- `/mundo`
+- `/design-notes`
 - `/comunidade/novidades`
 - `/comunidade/novidades/:slug`
 - `/admin`
@@ -102,4 +106,5 @@ A branch `main` está conectada ao Netlify e o deploy ocorre automaticamente dep
 ```bash
 npm run build
 git diff --check
+# validação headless do DOM e do console JavaScript
 ```
