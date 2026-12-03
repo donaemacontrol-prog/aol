@@ -9,9 +9,9 @@ Redesign editorial de MMORPG inspirado na arquitetura do template Game Warrior: 
 - Logo de navegação: `public/assets/aol-logo-header.png`
 - Logo transparente: `public/assets/aol-logo-transparent.png`
 - Referência visual existente: `public/assets/aol-banner.png`
-- Hero gerado: `public/assets/aol-generated/hero-realms.jpg`
-- Cards gerados: `feature-kingdom.jpg`, `feature-classes.jpg`, `feature-lore.jpg`
-- Evento gerado: `event-frontier.jpg`
+- Hero gerado: `public/assets/aol-generated/hero-realms.webp`
+- Cards gerados: `feature-kingdom.webp`, `feature-classes.webp`, `feature-lore.webp`
+- Evento gerado: `event-frontier.webp`
 
 As imagens geradas são assets locais para que possam ser trocadas pelo CMS futuramente. URLs públicas também são aceitas nos campos `hero_image_url` e `sections[].image`.
 

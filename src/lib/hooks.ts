@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import type { NewsPost } from '../types'
-import { fallbackPages, mergePage, type SitePage } from './siteContent'
+import { defaultSettings, fallbackPages, mergePage, type SitePage, type SiteSettings } from './siteContent'
 
 export function usePublishedPosts(limit?: number) {
   const [posts, setPosts] = useState<NewsPost[]>([])
@@ -26,11 +26,11 @@ export function useAllPosts(enabled: boolean) {
 }
 
 export function useSiteSettings() {
-  const [version, setVersion] = useState('0.5.15')
+  const [settings, setSettings] = useState<SiteSettings>(defaultSettings)
   const [loading, setLoading] = useState(Boolean(supabase))
-  const load = useCallback(async () => { if (!supabase) { setLoading(false); return }; const { data } = await supabase.from('site_settings').select('version').eq('id', 'main').maybeSingle(); if (data?.version) setVersion(data.version); setLoading(false) }, [])
+  const load = useCallback(async () => { if (!supabase) { setLoading(false); return }; const { data } = await supabase.from('site_settings').select('version, game_status, game_status_label, nav_items, footer_content, hero_image_url').eq('id', 'main').maybeSingle(); if (data) setSettings((current) => ({ ...current, ...data, nav_items: Array.isArray(data.nav_items) && data.nav_items.length ? data.nav_items : current.nav_items } as typeof current)); setLoading(false) }, [])
   useEffect(() => { void load(); if (!supabase) return; const client = supabase; const channel = client.channel('aol-site-settings').on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, () => void load()).subscribe(); return () => { void client.removeChannel(channel) } }, [load])
-  return { version, loading, reload: load }
+  return { ...settings, loading, reload: load }
 }
 
 export function useSitePage(path: string, admin = false) {

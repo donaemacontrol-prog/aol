@@ -25,13 +25,15 @@ Acesse `/admin` com uma conta autorizada no Supabase Auth. O campo de usuário c
 O painel possui:
 
 - aba **Páginas** para editar caminho, rótulo, eyebrow, título, subtítulo, imagem hero, texto principal e seções JSON;
+- criação de novas páginas diretamente no painel, com rotas para Classes, Mundo e Design notes;
+- configurações globais para separar menu **Jogo** e **Comunidade**, status Online/Offline/Manutenção, hero global e footer;
 - salvar rascunho ou publicar página;
 - preview do conteúdo e atualização via Supabase Realtime;
-- aba de notícias para criar/editar/publicar diários de desenvolvimento;
+- **News Studio** para criar/editar/publicar diários de desenvolvimento, subir imagens, reordená-las por arrastar e inserir links em palavras;
 - configuração da versão Alpha exibida na homepage;
 - Realtime para páginas, notícias e `site_settings`.
 
-As imagens locais geradas ficam em `public/assets/aol-generated/` e podem ser substituídas no CMS por um caminho local ou URL pública. O schema também inclui `site_media` para evoluir o gerenciador de mídia sem alterar a estrutura pública.
+As imagens locais geradas ficam em `public/assets/aol-generated/` em WebP otimizado e podem ser substituídas no CMS por upload, caminho local ou URL pública. O schema também inclui `site_media` para evoluir o gerenciador de mídia sem alterar a estrutura pública.
 
 ## Rodar localmente
 
