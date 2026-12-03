@@ -157,7 +157,7 @@ img { max-width: 100%; }
 .button-quiet:hover { color: var(--gold-light); box-shadow: none; }
 .button-danger { border-color: rgba(196, 84, 68, .6); color: #df8e7f; }
 .button-muted { border-color: rgba(231, 212, 172, .35); color: var(--text); background: rgba(27, 27, 27, .34); backdrop-filter: blur(8px); }
-.button-muted small { display: block; color: var(--gold); font-size: 8px; letter-spacing: .12em; margin-top: 2px; }
+.button-muted small { display: block; align-self: center; color: var(--gold); font-size: 8px; letter-spacing: .12em; margin-top: 0; margin-left: 8px; }
 [data-theme="light"] .button-muted { border-color: rgba(60, 45, 28, .3); background: rgba(255, 250, 241, .55); }
 
 .hero { min-height: 100svh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: 120px 24px 90px; }
@@ -166,7 +166,7 @@ img { max-width: 100%; }
 .hero-overlay { position: absolute; inset: 0; background: var(--hero-overlay); }
 .hero-content { position: relative; z-index: 3; max-width: 780px; padding: 80px 10px 40px; }
 .eyebrow { display: block; text-transform: uppercase; letter-spacing: .27em; color: var(--gold); font-size: 10px; font-weight: 700; }
-.hero .eyebrow { font-size: 13px; letter-spacing: .34em; text-shadow: 0 2px 12px rgba(0, 0, 0, .9); }
+.hero .eyebrow { font-size: 14px; letter-spacing: .32em; text-shadow: 0 2px 12px rgba(0, 0, 0, .9); }
 [data-theme="light"] .hero .eyebrow { text-shadow: 0 2px 12px rgba(255, 250, 240, .9); }
 .hero h1, .page-heading h1 { font-family: Cinzel, serif; line-height: 1.08; font-size: clamp(42px, 6vw, 77px); font-weight: 600; letter-spacing: -.03em; color: var(--hero-text); margin: 18px 0; text-shadow: var(--hero-shadow); }
 .hero h1 em, .page-heading h1 em, h2 em { font-style: normal; color: var(--gold-light); }
